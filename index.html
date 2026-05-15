@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>The Boiling Frog — a book by Michael Darmody</title>
+  <meta name="description" content="The Boiling Frog: How Complacency and Ignorance Created Our Leadership Crisis and What We Can Do About It — a 2019 book by Michael Darmody on climate, inequality, and leadership.">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+
+  <meta property="og:title" content="The Boiling Frog — Michael Darmody">
+  <meta property="og:description" content="A book about climate, inequality, and the leadership crisis — and what we can do about it.">
+  <meta property="og:image" content="/assets/hero.jpg">
+  <meta property="og:type" content="book">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="/assets/hero.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg0: #0f1410;
+      --bg1: #182019;
+      --bg2: #202b23;
+      --ink0: #f4ede0;
+      --ink1: #d2ccc1;
+      --ink-mute: #8d8b82;
+      --line: #31352f;
+      --line-strong: #54554e;
+      --accent: #e8732c;
+      --accent-soft: #663a1b;
+      --accent-soft-2: #ee9863;
+      --display: 'Fraunces', 'GT Sectra', 'Cormorant Garamond', Georgia, serif;
+      --body: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --mono: 'JetBrains Mono', 'IBM Plex Mono', 'SF Mono', Menlo, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg0); color: var(--ink0);
+      font-family: var(--body);
+      font-size: clamp(16px, 0.45vw + 14px, 18.5px); line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .narrow { max-width: 720px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+    .narrower { max-width: 620px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 32px); }
+
+    .eyebrow {
+      display: inline-block;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 18px;
+    }
+    .eyebrow .num { color: var(--ink-mute); margin-right: 6px; }
+
+    /* —— Temperature rule: a hairline that warms as you scroll —— */
+    .rule {
+      width: 100%; height: 1px;
+      background: linear-gradient(to right, transparent, var(--line-strong) 25%, var(--line-strong) 75%, transparent);
+      margin: 0;
+    }
+
+    /* —— NAV —— */
+    nav.topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+      padding: 16px clamp(20px, 4vw, 32px);
+      display: flex; justify-content: space-between; align-items: center;
+      background: linear-gradient(to bottom, rgba(15,20,16,.92), rgba(15,20,16,.6) 70%, transparent);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    nav.topbar .brand {
+      font-family: var(--display); font-weight: 600; color: var(--ink0); text-decoration: none;
+      font-size: 18px; letter-spacing: -0.01em; font-style: italic;
+    }
+    nav.topbar .brand .amp { color: var(--accent); font-style: normal; }
+    nav.topbar .meta {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.22em;
+      text-transform: uppercase; color: var(--ink-mute);
+    }
+    nav.topbar .links { display: none; gap: 22px; font-family: var(--mono); font-size: 11px;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--ink1); }
+    nav.topbar .links a { text-decoration: none; }
+    nav.topbar .links a:hover { color: var(--accent); }
+    @media (min-width: 860px) {
+      nav.topbar .links { display: flex; }
+      nav.topbar .meta { display: none; }
+    }
+
+    /* —— HERO —— */
+    .hero {
+      position: relative; min-height: 100vh; min-height: 100svh;
+      display: flex; align-items: flex-end; overflow: hidden;
+      padding: 0 0 clamp(48px, 8vw, 96px);
+    }
+    .hero::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 80% 60% at 50% 30%, rgba(232,115,44,.18), transparent 60%),
+        url('/assets/hero.jpg') center/cover no-repeat;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(to bottom,
+        rgba(15,20,16,.45) 0%,
+        rgba(15,20,16,.1) 30%,
+        rgba(15,20,16,.6) 70%,
+        rgba(15,20,16,.98) 100%);
+    }
+    .hero .inner {
+      position: relative; z-index: 2;
+      padding: 0 clamp(20px, 4vw, 32px);
+      max-width: 1180px; margin: 0 auto; width: 100%;
+    }
+    .hero .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink0);
+      padding: 9px 16px 9px 14px;
+      border: 1px solid var(--accent-soft); border-radius: 999px;
+      background: rgba(15,20,16,.55); backdrop-filter: blur(6px);
+    }
+    .hero .kicker .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px 2px var(--accent); }
+    .hero h1 {
+      font-family: var(--display);
+      font-size: clamp(48px, 9vw, 116px); line-height: 0.94; letter-spacing: -0.028em;
+      font-weight: 600;
+      margin-top: 28px;
+      max-width: 14ch;
+    }
+    .hero h1 em { font-style: italic; color: var(--accent); }
+    .hero .lede {
+      color: var(--ink1); margin-top: 30px;
+      font-size: clamp(17px, 0.6vw + 14px, 21px); line-height: 1.55;
+      max-width: 56ch;
+    }
+    .hero .lede cite { font-style: normal; }
+    .hero .cta-row {
+      display: flex; flex-wrap: wrap; gap: 14px; margin-top: 40px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 52px; padding: 0 24px;
+      border-radius: 4px; font-weight: 500; font-size: 15px;
+      text-decoration: none; transition: transform .15s ease, background .15s ease;
+      font-family: var(--body);
+    }
+    .btn-primary { background: var(--accent); color: #1a0e06; }
+    .btn-primary:hover { transform: translateY(-1px); background: var(--accent-soft-2); }
+    .btn-ghost { background: transparent; color: var(--ink0); border: 1px solid var(--line-strong); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+    .btn .arrow { font-size: 18px; line-height: 1; }
+
+    /* —— SECTION shared —— */
+    section.chapter { padding: clamp(80px, 11vw, 140px) 0; position: relative; }
+    section.chapter h2 {
+      font-family: var(--display); font-weight: 500;
+      font-size: clamp(32px, 4.6vw, 56px); line-height: 1.08; letter-spacing: -0.022em;
+      margin: 8px 0 28px;
+      max-width: 18ch;
+    }
+    section.chapter h2 em { font-style: italic; color: var(--accent); }
+    section.chapter p { color: var(--ink1); margin-top: 18px; }
+    section.chapter p cite { font-style: normal; }
+    section.chapter .lead p:first-of-type::first-letter {
+      font-family: var(--display); font-size: 4em; line-height: 0.86;
+      float: left; padding: 0.06em 0.12em 0 0; color: var(--accent);
+      font-weight: 500; font-style: italic;
+    }
+
+    /* —— II: three pillars —— */
+    .pillars {
+      display: grid; grid-template-columns: 1fr; gap: 18px;
+      margin-top: 44px;
+    }
+    @media (min-width: 760px) { .pillars { grid-template-columns: repeat(3, 1fr); gap: 22px; } }
+    .pillar {
+      padding: 28px 24px 30px;
+      background: var(--bg1); border: 1px solid var(--line);
+      border-radius: 6px; position: relative;
+      transition: border-color .2s ease, transform .2s ease;
+    }
+    .pillar:hover { border-color: var(--accent-soft); transform: translateY(-2px); }
+    .pillar .num {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; color: var(--accent);
+      text-transform: uppercase; margin-bottom: 14px; display: block;
+    }
+    .pillar h3 {
+      font-family: var(--display); font-size: 26px; font-weight: 500; font-style: italic;
+      color: var(--ink0); margin-bottom: 10px; letter-spacing: -0.01em;
+    }
+    .pillar p { color: var(--ink1); font-size: 15.5px; line-height: 1.62; margin-top: 0; }
+
+    /* —— III: Pull quote —— */
+    .pullquote {
+      padding: clamp(72px, 12vw, 140px) 0;
+      background: var(--bg1);
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      position: relative;
+      background-image:
+        radial-gradient(ellipse 80% 100% at 50% 50%, rgba(232,115,44,.06), transparent 70%);
+    }
+    .pullquote blockquote {
+      font-family: var(--display); font-style: italic; font-weight: 500;
+      font-size: clamp(28px, 4.2vw, 52px); line-height: 1.18; letter-spacing: -0.015em;
+      max-width: 24ch; margin: 0 auto; text-align: center; color: var(--ink0);
+    }
+    .pullquote blockquote em { color: var(--accent); font-style: normal; }
+    .pullquote .mark {
+      font-family: var(--display); font-style: italic; color: var(--accent);
+      font-size: 80px; line-height: 0.6; display: block; text-align: center; margin-bottom: 18px;
+    }
+    .pullquote cite {
+      display: block; margin: 30px auto 0; text-align: center; font-style: normal;
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+
+    /* —— IV: Reviews —— */
+    .reviews-grid {
+      display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 44px;
+    }
+    @media (min-width: 760px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); gap: 22px; } }
+    @media (min-width: 1080px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
+    .review {
+      padding: 28px 26px 24px;
+      border: 1px solid var(--line); border-radius: 6px;
+      background: linear-gradient(180deg, var(--bg1), var(--bg0));
+      display: flex; flex-direction: column;
+    }
+    .review .stars {
+      font-family: var(--mono); font-size: 13px; letter-spacing: 0.12em; color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .review p {
+      font-family: var(--display); font-style: italic; font-size: 18.5px; line-height: 1.5;
+      color: var(--ink0); flex-grow: 1; margin-top: 0; letter-spacing: -0.005em;
+    }
+    .review .meta {
+      margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line);
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-mute); display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .review .meta .who { color: var(--ink1); }
+
+    .ratings-bar {
+      display: flex; align-items: baseline; justify-content: space-between; flex-wrap: wrap;
+      gap: 18px; padding: 22px 0; margin-top: 14px;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    }
+    .ratings-bar .score {
+      font-family: var(--display); font-size: 56px; line-height: 1; color: var(--accent); font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+    .ratings-bar .score sup { font-size: 18px; color: var(--ink-mute); }
+    .ratings-bar .lab {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .ratings-bar .dist {
+      flex-grow: 1; max-width: 360px; display: grid; grid-template-columns: auto 1fr auto; gap: 6px 12px;
+      font-family: var(--mono); font-size: 11px; color: var(--ink-mute); align-items: center;
+    }
+    .ratings-bar .dist .bar { background: var(--bg2); height: 6px; border-radius: 3px; overflow: hidden; }
+    .ratings-bar .dist .fill { background: var(--accent); height: 100%; border-radius: 3px; }
+
+    /* —— V: Edition spec table —— */
+    .spec {
+      margin-top: 36px;
+      width: 100%; border-collapse: collapse;
+      font-feature-settings: "tnum","zero";
+    }
+    .spec tr { border-bottom: 1px solid var(--line); }
+    .spec tr:first-child { border-top: 1px solid var(--line); }
+    .spec th, .spec td { padding: 18px 0; text-align: left; vertical-align: top; }
+    .spec th {
+      width: 32%; font-family: var(--mono); font-size: 11px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--ink-mute); font-weight: 400;
+      padding-right: 24px;
+    }
+    .spec td { color: var(--ink0); font-size: 16px; line-height: 1.55; }
+
+    .edition-row {
+      display: grid; grid-template-columns: 1fr; gap: 56px;
+      align-items: start;
+    }
+    @media (min-width: 880px) { .edition-row { grid-template-columns: 1fr 1.4fr; gap: 80px; } }
+    .edition-cover {
+      position: relative;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+    .edition-cover img {
+      width: 100%; height: auto;
+      border-radius: 2px;
+      box-shadow:
+        0 30px 60px -20px rgba(0,0,0,.7),
+        0 18px 40px -16px rgba(232,115,44,.18),
+        0 0 0 1px var(--line);
+      transform: rotate(-1.5deg);
+      transition: transform .3s ease;
+    }
+    .edition-cover:hover img { transform: rotate(0deg) translateY(-4px); }
+
+    .retailers {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px;
+      margin-top: 28px;
+    }
+    .retailer {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 18px;
+      border: 1px solid var(--line); border-radius: 4px;
+      text-decoration: none;
+      transition: border-color .15s ease, transform .15s ease, background .15s ease;
+      background: var(--bg1);
+    }
+    .retailer:hover { border-color: var(--accent); transform: translateY(-1px); background: var(--bg2); }
+    .retailer .name {
+      font-family: var(--body); font-weight: 500; font-size: 14px; color: var(--ink0);
+      letter-spacing: -0.005em;
+    }
+    .retailer .kind {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.18em; text-transform: uppercase;
+      color: var(--ink-mute);
+    }
+    .retailer .arrow { color: var(--ink-mute); }
+    .retailer:hover .arrow { color: var(--accent); }
+
+    /* —— VI: Author —— */
+    .author-row {
+      display: grid; grid-template-columns: 1fr; gap: 44px; align-items: start;
+    }
+    @media (min-width: 880px) { .author-row { grid-template-columns: 0.9fr 1.3fr; gap: 72px; } }
+    .author-portrait {
+      position: relative;
+    }
+    .author-portrait img {
+      width: 100%; height: auto;
+      border-radius: 4px; aspect-ratio: 4/3; object-fit: cover; object-position: center top;
+      filter: contrast(1.05) saturate(.85);
+      box-shadow: 0 30px 50px -22px rgba(0,0,0,.8);
+    }
+    .author-portrait .caption {
+      margin-top: 14px;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--ink-mute);
+    }
+    .author-bio p { margin-top: 18px; color: var(--ink1); font-size: 16.5px; line-height: 1.7; }
+    .author-bio p:first-of-type { color: var(--ink0); font-family: var(--display); font-size: 22px;
+      line-height: 1.45; font-weight: 400; font-style: italic; margin-top: 0; }
+    .author-bio p:first-of-type::first-letter { color: var(--accent); }
+    .author-bio .credits {
+      margin-top: 32px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 18px; padding-top: 24px; border-top: 1px solid var(--line);
+    }
+    .author-bio .credits .item .lab {
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--ink-mute); display: block; margin-bottom: 6px;
+    }
+    .author-bio .credits .item .val {
+      font-family: var(--display); font-size: 17px; color: var(--ink0); font-style: italic;
+    }
+
+    /* —— Press strip —— */
+    .press {
+      padding: 48px 0;
+      border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+      background: var(--bg1);
+    }
+    .press .narrow { text-align: center; }
+    .press p {
+      font-family: var(--display); font-style: italic; font-size: 22px; line-height: 1.45;
+      color: var(--ink1); max-width: 60ch; margin: 0 auto;
+    }
+    .press .src {
+      margin-top: 18px;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--ink-mute);
+    }
+    .press .src a { color: var(--accent); text-decoration: none; }
+    .press .src a:hover { text-decoration: underline; }
+
+    /* —— CTA Band —— */
+    section.cta {
+      padding: clamp(96px, 14vw, 160px) 0;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    section.cta::before {
+      content: ""; position: absolute; inset: 0; z-index: 0;
+      background:
+        radial-gradient(ellipse 50% 70% at 50% 100%, rgba(232,115,44,.22), transparent 70%);
+    }
+    section.cta > .narrow { position: relative; z-index: 1; }
+    section.cta h2 {
+      font-family: var(--display); font-style: italic;
+      font-size: clamp(36px, 6vw, 72px); line-height: 1.04; letter-spacing: -0.025em;
+      max-width: 18ch; margin: 0 auto;
+    }
+    section.cta h2 em { font-style: normal; color: var(--accent); }
+    section.cta p {
+      color: var(--ink1); margin: 24px auto 0; max-width: 52ch;
+      font-size: clamp(16px, 0.5vw + 14px, 18px);
+    }
+    section.cta .cta-row {
+      display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; margin-top: 40px;
+    }
+
+    /* —— Section-1 image strip —— */
+    .image-strip {
+      position: relative; height: 70vh; min-height: 480px; overflow: hidden;
+    }
+    .image-strip img {
+      width: 100%; height: 100%; object-fit: cover;
+      filter: brightness(.72) saturate(.85);
+    }
+    .image-strip::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(to bottom,
+          rgba(15,20,16,.5) 0%,
+          rgba(15,20,16,0) 30%,
+          rgba(15,20,16,0) 70%,
+          var(--bg0) 100%);
+    }
+
+    /* —— Footer —— */
+    footer.site {
+      border-top: 1px solid var(--line); padding: 48px 0 56px;
+    }
+    footer.site .row {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 24px; align-items: flex-start;
+    }
+    footer.site .colophon {
+      font-family: var(--mono); font-size: 11px; letter-spacing: 0.16em;
+      text-transform: uppercase; color: var(--ink-mute);
+      max-width: 50ch;
+    }
+    footer.site .colophon strong { color: var(--ink1); font-weight: 500; }
+    footer.site .links { display: flex; flex-wrap: wrap; gap: 18px; font-size: 13.5px; }
+    footer.site .links a { color: var(--ink1); text-decoration: none; }
+    footer.site .links a:hover { color: var(--accent); }
+    footer.site .signoff {
+      margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--line);
+      display: flex; justify-content: space-between; gap: 18px; flex-wrap: wrap;
+      font-family: var(--mono); font-size: 10.5px; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--ink-mute);
+    }
+
+    /* —— scroll reveal —— */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal { opacity: 0; transform: translateY(24px); animation: reveal .8s ease-out forwards; animation-timeline: view(); animation-range: entry 0% cover 25%; }
+      @keyframes reveal { to { opacity: 1; transform: translateY(0); } }
+    }
+
+    /* tap targets */
+    @media (max-width: 540px) {
+      .hero .cta-row { flex-direction: column; align-items: stretch; }
+      .hero h1 { font-size: clamp(40px, 12vw, 64px); }
+    }
+
+    /* deep links smooth */
+    section { scroll-margin-top: 80px; }
+
+    /* Selection */
+    ::selection { background: var(--accent); color: var(--bg0); }
+  </style>
+</head>
+<body>
+
+<nav class="topbar">
+  <a href="#" class="brand">The Boiling <span class="amp">Frog</span></a>
+  <div class="links">
+    <a href="#about">The book</a>
+    <a href="#reviews">Reviews</a>
+    <a href="#edition">Editions</a>
+    <a href="#author">Author</a>
+    <a href="#buy">Read it</a>
+  </div>
+  <div class="meta">2019 · Darmody</div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="inner">
+    <span class="kicker"><span class="dot"></span>A book by Michael Darmody · 2019</span>
+    <h1>The water is <em>already</em> warm.</h1>
+    <p class="lede">
+      <cite>The "boiling frog" is a metaphor for a society that has been lulled to sleep while perilous forces and corrupt leaders have endangered the world.</cite>
+      A book about climate, inequality, and the leadership crisis — and what we can do about it.
+    </p>
+    <div class="cta-row">
+      <a href="#buy" class="btn btn-primary">Read the book <span class="arrow">→</span></a>
+      <a href="#reviews" class="btn btn-ghost">What readers are saying</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ I — THE PREMISE ============ -->
+<section class="chapter" id="about">
+  <div class="narrow lead">
+    <span class="eyebrow"><span class="num">I.</span> The premise</span>
+    <h2>An old adage, <em>retold for now.</em></h2>
+    <p>
+      <cite>There is an old adage about the boiling frog, which claimed that if you dropped a frog into a pot of boiling water, it would immediately jump out. But if you placed it in cool water and gradually raised the temperature to a boil, the frog would slowly cook without realizing it.</cite>
+    </p>
+    <p>
+      Michael Darmody uses that image to describe the moment we are living through — and to argue that we still have time to jump.
+    </p>
+  </div>
+</section>
+
+<div class="image-strip" aria-hidden="true">
+  <img src="/assets/section-1.jpg" alt="">
+</div>
+
+<!-- ============ II — THREE PILLARS ============ -->
+<section class="chapter">
+  <div class="wrap">
+    <div class="narrow" style="padding-left:0;padding-right:0;">
+      <span class="eyebrow"><span class="num">II.</span> What the book is about</span>
+      <h2>Three threads, <em>one argument.</em></h2>
+      <p style="max-width:58ch;color:var(--ink1);margin-top:14px;">
+        Darmody traces how decades of incomplete leadership produced the crises now converging on us — and lays out, chapter by chapter, what's actually changeable.
+      </p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <span class="num">01 — Climate</span>
+        <h3>Climate</h3>
+        <p>How environmental decline has been normalized into background noise — and the leadership choices that put it there.</p>
+      </div>
+      <div class="pillar">
+        <span class="num">02 — Inequality</span>
+        <h3>Inequality</h3>
+        <p><cite>Expanding income inequality has created a plutocracy — the 0.1%, whose entrenched self-interests stubbornly protect the status quo, despite the impending disaster it portends.</cite></p>
+      </div>
+      <div class="pillar">
+        <span class="num">03 — Leadership</span>
+        <h3>Leadership</h3>
+        <p>Darmody has studied and applied principles of excellent leadership for 40 years, and argues that today's converging crises are the result of decades of incompetent — or corrupt — leaders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ III — PULL QUOTE ============ -->
+<section class="pullquote">
+  <div class="narrow">
+    <span class="mark">"</span>
+    <blockquote>
+      We stand at an unprecedented crossroads — where the choices we take on climate, inequality, and technology can either <em>save</em> or sink us as a species.
+    </blockquote>
+    <cite>From the book · Michael Darmody</cite>
+  </div>
+</section>
+
+<!-- ============ IV — REVIEWS ============ -->
+<section class="chapter" id="reviews">
+  <div class="wrap">
+    <div class="narrow" style="padding-left:0;padding-right:0;">
+      <span class="eyebrow"><span class="num">IV.</span> What readers are saying</span>
+      <h2>Reviews, <em>in their own words.</em></h2>
+      <p style="max-width:58ch;color:var(--ink1);margin-top:14px;">
+        Verbatim from Goodreads readers. Each is attributed to its source.
+      </p>
+    </div>
+
+    <div class="ratings-bar">
+      <div>
+        <div class="score">3.92<sup>/5</sup></div>
+        <div class="lab" style="margin-top:6px;">Goodreads · 13 reader ratings</div>
+      </div>
+      <div class="dist" aria-label="rating distribution">
+        <span>5★</span><span class="bar"><span class="fill" style="width:46%;display:block;"></span></span><span>46%</span>
+        <span>4★</span><span class="bar"><span class="fill" style="width:30%;display:block;"></span></span><span>30%</span>
+        <span>3★</span><span class="bar"><span class="fill" style="width:7%;display:block;"></span></span><span>7%</span>
+        <span>2★</span><span class="bar"><span class="fill" style="width:0%;display:block;"></span></span><span>0%</span>
+        <span>1★</span><span class="bar"><span class="fill" style="width:15%;display:block;"></span></span><span>15%</span>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>This book is excellent and well-researched. It definitely should be read by everyone who desires to understand America and the rest of the world. At least to get started understanding.</p>
+        <div class="meta"><span class="who">Ed Malaker</span><span>Goodreads · Dec 2019</span></div>
+      </article>
+
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>Honestly, this book proved to be incredibly enlightening. It was full of information, and a bit overwhelming at times, but the practical steps that are given, ultimately, felt empowering.</p>
+        <div class="meta"><span class="who">Hannah Barry</span><span>Goodreads · Nov 2019</span></div>
+      </article>
+
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>A well-researched observation of the cause and effect of leadership on the major challenges facing us all as members of the global community. Michael Darmody skillfully summarizes complex issues in a succinct, easy-to-read format, intended for everybody.</p>
+        <div class="meta"><span class="who">Catherine M</span><span>Goodreads · Mar 2020</span></div>
+      </article>
+
+      <article class="review">
+        <div class="stars">★★★★☆</div>
+        <p>Unlike most authors of doomsaying books, Darmody actually offers a lot of potential solutions. Granted, they will require immediate action on a global scale — but at least he approaches the subject with optimism and hope.</p>
+        <div class="meta"><span class="who">Crystal Reed</span><span>Goodreads · Nov 2019</span></div>
+      </article>
+
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>Holy moly, there's a lot of information in this book to process. I feel like I have a better grasp of how the world works, which is both a terrifying and comforting feeling at once.</p>
+        <div class="meta"><span class="who">Corrine Cassels</span><span>Goodreads · Nov 2019</span></div>
+      </article>
+
+      <article class="review">
+        <div class="stars">★★★★★</div>
+        <p>This book is so timely on a global scale and I found it really helpful to engage with someone who is offering an alternative to complacency — giving us the how to change, as well as the why we need to.</p>
+        <div class="meta"><span class="who">Mrs Rj · UK</span><span>Goodreads · Nov 2019</span></div>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<!-- ============ PRESS ============ -->
+<section class="press" id="press">
+  <div class="narrow">
+    <span class="eyebrow" style="color:var(--ink-mute);"><span class="num" style="color:var(--accent);">§</span> Press &amp; recommendation</span>
+    <p>"If anyone is looking for a clear cut blueprint of how we've had the wool put over our eyes for years and how to pull it off and start to wake up, this is definitely the book for you."</p>
+    <div class="src">— Goodreads reader review · <a href="https://www.goodreads.com/book/show/52557254-the-boiling-frog" target="_blank" rel="noopener">read all 13 reviews →</a></div>
+  </div>
+</section>
+
+<!-- ============ V — EDITION ============ -->
+<section class="chapter" id="edition">
+  <div class="wrap">
+    <div class="edition-row">
+      <div class="edition-cover">
+        <img src="/assets/cover.jpg" alt="Cover of The Boiling Frog by Michael Darmody">
+      </div>
+      <div>
+        <span class="eyebrow"><span class="num">V.</span> The edition</span>
+        <h2>Where to <em>find it.</em></h2>
+        <table class="spec">
+          <tr><th>Title</th><td>The Boiling Frog: How Complacency and Ignorance Created Our Leadership Crisis and What We Can Do About It</td></tr>
+          <tr><th>Author</th><td>Michael Darmody</td></tr>
+          <tr><th>Publisher</th><td>BookBaby</td></tr>
+          <tr><th>Published</th><td>19 June 2019 (paperback) · 12 August 2019 (Kindle)</td></tr>
+          <tr><th>Pages</th><td>260 (paperback) · 428 (Kindle edition)</td></tr>
+          <tr><th>ISBN</th><td>978-1-5439-7196-5</td></tr>
+          <tr><th>Audiobook</th><td>Narrated by the author, Michael Darmody</td></tr>
+          <tr><th>Languages</th><td>English</td></tr>
+        </table>
+
+        <div class="retailers" id="buy">
+          <a class="retailer" href="https://www.amazon.com/Boiling-Frog-Complacency-Ignorance-Leadership/dp/1098322975" target="_blank" rel="noopener">
+            <div><div class="name">Amazon</div><div class="kind">Paperback &amp; Kindle</div></div>
+            <span class="arrow">→</span>
+          </a>
+          <a class="retailer" href="https://www.barnesandnoble.com/w/the-boiling-frog-michael-darmody/1132856984" target="_blank" rel="noopener">
+            <div><div class="name">Barnes &amp; Noble</div><div class="kind">Paperback &amp; eBook</div></div>
+            <span class="arrow">→</span>
+          </a>
+          <a class="retailer" href="https://store.bookbaby.com/book/the-boiling-frog1" target="_blank" rel="noopener">
+            <div><div class="name">BookBaby</div><div class="kind">Publisher direct</div></div>
+            <span class="arrow">→</span>
+          </a>
+          <a class="retailer" href="https://www.goodreads.com/book/show/52557254-the-boiling-frog" target="_blank" rel="noopener">
+            <div><div class="name">Goodreads</div><div class="kind">Reviews &amp; ratings</div></div>
+            <span class="arrow">→</span>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ VI — AUTHOR ============ -->
+<section class="chapter" id="author" style="background:var(--bg1);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="author-row">
+      <div class="author-portrait">
+        <img src="/assets/darmody.jpg" alt="Michael Darmody, author of The Boiling Frog">
+        <div class="caption">Michael Darmody · Mississauga, Canada</div>
+      </div>
+      <div class="author-bio">
+        <span class="eyebrow"><span class="num">VI.</span> About the author</span>
+        <h2 style="margin-bottom:14px;">Michael <em>Darmody.</em></h2>
+        <p>A catalyst for awareness, growth, hope and inspiration — and a leadership consultant of forty years.</p>
+        <p>
+          <cite>Michael Darmody has enjoyed a management and consulting career with public, private and non-profit sector organizations, and has studied and applied the principles of excellent leadership for 40 years.</cite> An expert in leadership development, corporate culture and strategy, and coaching, he holds an MBA and an executive coaching certification.
+        </p>
+        <p>
+          His alarm at the route capitalism has taken since the 1970s — and the revolving door between business, lobbyists, government and media that produced today's income inequality — is what pushed him to write <em>The Boiling Frog</em>.
+        </p>
+        <p>
+          A dual Canadian/American citizen, he has lived in, appreciates and loves both countries. He currently lives in Mississauga, Canada, where he runs his own coaching and consulting practice, Darmody and Company.
+        </p>
+
+        <div class="credits">
+          <div class="item"><span class="lab">Practice</span><span class="val">Darmody &amp; Company</span></div>
+          <div class="item"><span class="lab">Credentials</span><span class="val">MBA · Exec. Coach Cert.</span></div>
+          <div class="item"><span class="lab">Field</span><span class="val">Leadership · Strategy</span></div>
+          <div class="item"><span class="lab">Based in</span><span class="val">Mississauga, ON</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CTA ============ -->
+<section class="cta">
+  <div class="narrow">
+    <span class="eyebrow"><span class="num">VII.</span></span>
+    <h2>Don't wait for the water <em>to boil.</em></h2>
+    <p>Pick up <em>The Boiling Frog</em> in paperback, Kindle, or audiobook narrated by the author. Read it. Pass it along.</p>
+    <div class="cta-row">
+      <a href="https://www.amazon.com/Boiling-Frog-Complacency-Ignorance-Leadership/dp/1098322975" target="_blank" rel="noopener" class="btn btn-primary">Read the book <span class="arrow">→</span></a>
+      <a href="#reviews" class="btn btn-ghost">Reader reviews</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="site">
+  <div class="wrap">
+    <div class="row">
+      <div class="colophon">
+        <strong>The Boiling Frog</strong> · How Complacency and Ignorance Created Our Leadership Crisis and What We Can Do About It · Michael Darmody · BookBaby · 2019 · ISBN 978-1-5439-7196-5
+      </div>
+      <div class="links">
+        <a href="https://www.amazon.com/Boiling-Frog-Complacency-Ignorance-Leadership/dp/1098322975" target="_blank" rel="noopener">Amazon</a>
+        <a href="https://www.barnesandnoble.com/w/the-boiling-frog-michael-darmody/1132856984" target="_blank" rel="noopener">Barnes &amp; Noble</a>
+        <a href="https://store.bookbaby.com/book/the-boiling-frog1" target="_blank" rel="noopener">BookBaby</a>
+        <a href="https://www.goodreads.com/book/show/52557254-the-boiling-frog" target="_blank" rel="noopener">Goodreads</a>
+      </div>
+    </div>
+    <div class="signoff">
+      <span>Site by Liam for his dad · 2026</span>
+      <span>Reader quotes © their authors · attributed to Goodreads</span>
+    </div>
+  </div>
+</footer>
+
+<!-- Genie watermark -->
+<a href="https://jelly-claw.com" target="_blank" rel="noopener" style="position:fixed;bottom:14px;right:14px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px 6px 8px;background:rgba(19,19,19,.8);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.08);border-radius:999px;color:#6e6a62;font:11px/1 'Inter',sans-serif;letter-spacing:.16em;text-decoration:none;text-transform:uppercase;z-index:9999">
+  <img src="/favicon.svg" width="20" height="20" alt=""><span>genie</span>
+</a>
+
+</body>
+</html>
